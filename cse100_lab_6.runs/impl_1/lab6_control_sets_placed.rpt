@@ -1,0 +1,92 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Mon Nov 24 13:39:50 2025
+| Host         : BELSPC0010 running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_control_sets -verbose -file lab6_control_sets_placed.rpt
+| Design       : lab6
+| Device       : xc7a35t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    14 |
+|    Minimum number of control sets                        |    14 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    47 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    14 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |     3 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     0 |
+| >= 10 to < 12      |     2 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     7 |
+| >= 16              |     2 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              27 |            9 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              25 |           12 |
+| Yes          | No                    | No                     |              12 |            6 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             257 |           90 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------------------+---------------------------------------+-----------------------+------------------+----------------+--------------+
+|        Clock Signal        |             Enable Signal             |    Set/Reset Signal   | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------------------+---------------------------------------+-----------------------+------------------+----------------+--------------+
+|  clock_gen/slowclk/clk_out | clock_gen/slowclk/XLXI_38/I_36_31_n_0 |                       |                2 |              4 |         2.00 |
+|  clock_gen/slowclk/clk_out | clock_gen/slowclk/XLXI_39/CEO         |                       |                2 |              4 |         2.00 |
+|  clock_gen/slowclk/clk_out | clock_gen/slowclk/XLXI_40/CEO         |                       |                2 |              4 |         2.00 |
+|  clock_gen/slowclk/clk_out |                                       | vga_sync_inst/R00_out |                5 |             10 |         2.00 |
+|  clock_gen/slowclk/clk_out | vga_sync_inst/vcount_enable           | vga_sync_inst/R0      |                3 |             10 |         3.33 |
+|  clock_gen/slowclk/clk_out | train_right/CE0                       | btnD_IBUF             |                4 |             14 |         3.50 |
+|  clock_gen/slowclk/clk_out | train_right/CE02_out                  | btnD_IBUF             |                4 |             14 |         3.50 |
+|  clock_gen/slowclk/clk_out | train_middle/CE02_out                 | btnD_IBUF             |                5 |             14 |         2.80 |
+|  clock_gen/slowclk/clk_out | train_middle/CE0                      | btnD_IBUF             |                4 |             14 |         3.50 |
+|  clock_gen/slowclk/clk_out | train_left/CE0                        | btnD_IBUF             |                4 |             14 |         3.50 |
+|  clock_gen/slowclk/clk_out | train_left/CE02_out                   | btnD_IBUF             |                6 |             14 |         2.33 |
+|  clock_gen/slowclk/clk_out |                                       | btnD_IBUF             |                7 |             15 |         2.14 |
+|  clock_gen/slowclk/clk_out |                                       |                       |                9 |             27 |         3.00 |
+|  clock_gen/slowclk/clk_out | frame_gen/frame                       | btnD_IBUF             |               60 |            163 |         2.72 |
++----------------------------+---------------------------------------+-----------------------+------------------+----------------+--------------+
+
+
